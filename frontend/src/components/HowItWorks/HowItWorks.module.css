@@ -1,0 +1,160 @@
+.section { background: var(--bg); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-bottom: 40px;
+  background: var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.step {
+  background: var(--surface);
+  padding: 44px 36px;
+  position: relative;
+  transition: background .25s;
+  overflow: hidden;
+}
+.step::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(202,138,4,.06), transparent 60%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.step:hover { background: var(--card-hover); }
+.step:hover::after { opacity: 1; }
+
+.stepNum {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px;
+  line-height: 1;
+  color: rgba(202,138,4,.15);
+  margin-bottom: 20px;
+  letter-spacing: 3px;
+}
+
+.stepIcon {
+  color: var(--accent);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.stepTitle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.3;
+  position: relative;
+  z-index: 1;
+}
+
+.stepText {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  position: relative;
+  z-index: 1;
+}
+
+/* Trust bar */
+.trustBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.trustItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  flex: 1;
+  min-width: 180px;
+  padding: 18px 24px;
+  border-right: 1px solid var(--border);
+  transition: background .2s, color .2s;
+  cursor: default;
+}
+.trustItem:last-child { border-right: none; }
+.trustItem:hover { background: var(--card); color: var(--text); }
+
+.trustIcon {
+  color: var(--accent);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.ctaBtns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ctaNote {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .step:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .step:last-child  { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  .trustBar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    padding: 0;
+    background: var(--border);
+  }
+  .trustItem { min-width: 0; border-right: none; background: var(--surface); }
+}
+
+@media (max-width: 640px) {
+  .step { padding: 28px 20px; }
+  .stepNum { font-size: 48px; }
+  .trustBar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    padding: 0;
+    background: var(--border);
+  }
+  .trustItem {
+    flex: none;
+    min-width: 0;
+    padding: 16px 18px;
+    font-size: 12px;
+    border-right: none;
+    background: var(--surface);
+  }
+  .trustIcon svg { width: 16px; height: 16px; }
+}

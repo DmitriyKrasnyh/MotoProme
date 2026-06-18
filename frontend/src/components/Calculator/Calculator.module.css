@@ -1,0 +1,27 @@
+.calculator{background:var(--bg)}
+.grid{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start}
+.field{margin-bottom:24px}
+.label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between}
+.label span{font-family:'JetBrains Mono',monospace;color:var(--text);font-size:13px}
+.slider{width:100%;-webkit-appearance:none;height:4px;background:var(--border);border-radius:2px;outline:none;cursor:pointer;accent-color:var(--accent)}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 3px var(--accent-glow);cursor:pointer}
+.termOptions{display:flex;gap:8px;flex-wrap:wrap}
+.termBtn{flex:1;min-width:60px;background:var(--card);border:1px solid var(--border);color:var(--text-secondary);padding:10px 8px;font-family:'JetBrains Mono',monospace;font-size:13px;text-align:center;cursor:pointer;border-radius:var(--radius);transition:all .2s}
+.termBtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.result{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;position:sticky;top:80px}
+.resultMain{text-align:center;padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+.resultLabel{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.resultAmount{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:2px;color:var(--accent);line-height:1;animation:glow-pulse 3s ease-in-out infinite}
+@keyframes glow-pulse{0%,100%{text-shadow:0 0 20px var(--accent-glow)}50%{text-shadow:0 0 40px var(--accent-glow),0 0 8px var(--accent)}}
+.resultSub{font-size:13px;color:var(--muted);margin-top:4px}
+.details{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.row{display:flex;justify-content:space-between;font-size:14px}
+.rowKey{color:var(--text-secondary)}
+.rowVal{font-family:'JetBrains Mono',monospace;color:var(--text);font-weight:500}
+.rowVal.accent{color:var(--accent)}
+
+@media(max-width:1100px){
+  .grid{grid-template-columns:1fr}
+  .result{position:static}
+}

@@ -1,0 +1,17 @@
+{
+  "name": "MOTO PRIME — Мотоциклы дешевле рынка",
+  "short_name": "MOTO PRIME",
+  "description": "Находим мотоциклы на аукционах и у частных продавцов. Экономия 15–30% vs дилерские цены.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04080B",
+  "theme_color": "#CA8A04",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

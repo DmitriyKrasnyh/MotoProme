@@ -1,0 +1,72 @@
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 88px 24px 80px;
+}
+
+.breadcrumb { margin-bottom: 24px; }
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.back:hover { color: var(--accent); }
+
+.title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.updated {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+.content {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.content h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 36px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.content p { margin: 0 0 12px; }
+
+.content ul {
+  margin: 8px 0 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.content a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.content a:hover { text-decoration: underline; }
+
+.content strong { color: var(--text); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .title { font-size: 36px; }
+  .page { padding-top: 80px; }
+}

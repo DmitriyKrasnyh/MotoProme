@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.db
+*.db-journal
+uploads/*.webp
+uploads/*.jpg
+uploads/*.png
+!uploads/.gitkeep
+.DS_Store
+Thumbs.db
+*.log

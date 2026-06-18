@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Bike {
+  id       Int      @id @default(autoincrement())
+  brand    String
+  name     String
+  cat      String
+  price    Int
+  cc       Int
+  hp       Int
+  kg       Int
+  year     Int
+  topSpeed Int
+  accel    Float
+  tank     Float
+  pop      Int
+  stock    Int
+  img      String
+  gallery  String
+  badges   String
+  desc     String
+  reviews     Review[]
+  stockAlerts StockAlert[]
+}
+
+model Review {
+  id       Int     @id @default(autoincrement())
+  bikeId   Int
+  name     String
+  av       String
+  rating   Int
+  date     String
+  text     String
+  approved Boolean @default(true)
+  bike     Bike    @relation(fields: [bikeId], references: [id])
+}
+
+model StockAlert {
+  id        Int      @id @default(autoincrement())
+  email     String
+  bikeId    Int
+  createdAt DateTime @default(now())
+  bike      Bike     @relation(fields: [bikeId], references: [id])
+}
+
+model Article {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  title     String
+  excerpt   String
+  content   String
+  readTime  Int      @default(5)
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Application {
+  id          Int      @id @default(autoincrement())
+  bikeId      Int?
+  bikeName    String?
+  name        String
+  phone       String
+  requestType String   @default("Консультация")
+  comment     String?
+  status      String   @default("new")
+  createdAt   DateTime @default(now())
+}
